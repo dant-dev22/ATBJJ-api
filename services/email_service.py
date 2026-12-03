@@ -2,11 +2,12 @@
 Envío de correos con Gmail (SMTP).
 Se usa para: bienvenida al registrar (con aztlan_id) y notificación de pago aprobado.
 """
-import smtplib
-from email.mime.text import MIMEText
-from email.mime.multipart import MIMEMultipart
 
-from config import GMAIL_USER, GMAIL_APP_PASSWORD, ADMIN_EMAIL, EMAIL_ENABLED
+import smtplib
+from email.mime.multipart import MIMEMultipart
+from email.mime.text import MIMEText
+
+from config import ADMIN_EMAIL, EMAIL_ENABLED, GMAIL_APP_PASSWORD, GMAIL_USER
 
 
 def _get_smtp():
@@ -86,7 +87,9 @@ Siguiente paso: envía tu comprobante de pago usando tu aztlan_id en la platafor
     return _send(to_email, subject, body_html, body_plain)
 
 
-def send_email_comprobante_recibido_admin(usuario_email: str, usuario_nombre: str, aztlan_id: str) -> bool:
+def send_email_comprobante_recibido_admin(
+    usuario_email: str, usuario_nombre: str, aztlan_id: str
+) -> bool:
     """
     Envía al admin un correo cuando un usuario sube su comprobante (comprobante recibido).
     Incluye: correo, nombre y aztlan_id del usuario.

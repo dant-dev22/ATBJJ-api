@@ -1,7 +1,8 @@
 """
 GET /usuarios, PATCH /usuarios/:id, DELETE /usuarios/:id - Dashboard.
 """
-from flask import Blueprint, request, jsonify
+
+from flask import Blueprint, jsonify, request
 from pydantic import ValidationError
 
 import config
@@ -61,8 +62,7 @@ def get_usuarios():
                 type: string
     """
     registros = (
-        Registro.query
-        .filter(Registro.torneo == config.CURRENT_TOURNAMENT)
+        Registro.query.filter(Registro.torneo == config.CURRENT_TOURNAMENT)
         .order_by(Registro.created_at.desc())
         .all()
     )

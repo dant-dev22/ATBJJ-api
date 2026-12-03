@@ -2,6 +2,7 @@
 Modelo de registro compatible con MySQL (SQLAlchemy).
 Un solo modelo con campos opcionales según tipoRegistro (juvenil / adultos / masters).
 """
+
 import uuid
 
 from flask_sqlalchemy import SQLAlchemy
@@ -15,16 +16,21 @@ class Registro(db.Model):
     Registro de participante. Campos comunes + opcionales por tipo.
     MySQL: tipos equivalentes (VARCHAR, INT, TEXT, DATETIME, BOOLEAN).
     """
+
     __tablename__ = "registros"
 
     id = db.Column(db.String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
     aztlan_id = db.Column(db.String(64), unique=True, nullable=False, index=True)
 
     torneo = db.Column(db.String(50), nullable=False, index=True)
-    tipo_registro = db.Column(db.String(20), nullable=False)  # juvenil | adultos | masters
+    tipo_registro = db.Column(
+        db.String(20), nullable=False
+    )  # juvenil | adultos | masters
     nombre_completo = db.Column(db.String(255), nullable=False)
     email = db.Column(db.String(255), nullable=False)
-    equipo = db.Column(db.String(255), nullable=False)  # obligatorio para todos los participantes
+    equipo = db.Column(
+        db.String(255), nullable=False
+    )  # obligatorio para todos los participantes
     timestamp = db.Column(db.String(50), nullable=False)  # ISO string recibido
 
     # Juvenil
