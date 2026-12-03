@@ -2,17 +2,19 @@
 API REST Aztlan 26 - Flask.
 Registro, comprobantes y dashboard de usuarios.
 """
+
 import os
 
+from flasgger import Swagger
 from flask import Flask, redirect, send_from_directory, url_for
 from flask_cors import CORS
-from flasgger import Swagger
 
 import config
 from models.registro import db
-from routes.registro import bp as registro_bp
 from routes.comprobante import bp as comprobante_bp
+from routes.registro import bp as registro_bp
 from routes.usuarios import bp as usuarios_bp
+
 
 def create_app():
     app = Flask(__name__)

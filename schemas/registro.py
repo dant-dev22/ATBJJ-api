@@ -1,13 +1,15 @@
 """
 Validación de body para POST /registro según tipoRegistro (Pydantic).
 """
+
 from typing import Literal
 
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field
 
 
 class RegistroComun(BaseModel):
     """Campos comunes a todos los tipos."""
+
     tipo_registro: Literal["juvenil", "adultos", "masters"]
     nombre_completo: str = Field(..., min_length=1, max_length=255)
     email: str = Field(..., min_length=1, max_length=255)
@@ -17,6 +19,7 @@ class RegistroComun(BaseModel):
 
 class RegistroJuvenil(RegistroComun):
     """Campos requeridos cuando tipoRegistro === 'juvenil'."""
+
     tipo_registro: Literal["juvenil"] = "juvenil"
     sexo: str = Field(..., min_length=1, max_length=20)
     cinta: str = Field(..., min_length=1, max_length=50)
@@ -27,6 +30,7 @@ class RegistroJuvenil(RegistroComun):
 
 class RegistroAdultosMasters(RegistroComun):
     """Campos requeridos cuando tipoRegistro === 'adultos' o 'masters'."""
+
     tipo_registro: Literal["adultos", "masters"]
     edad: int = Field(..., ge=1, le=120)
     sexo: str = Field(..., min_length=1, max_length=20)

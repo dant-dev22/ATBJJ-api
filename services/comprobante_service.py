@@ -1,12 +1,13 @@
 """
 Guardar comprobante en disco y asociar al registro.
 """
+
 import base64
 import uuid
 from pathlib import Path
 
-from models.registro import db, Registro
 from config import UPLOAD_FOLDER
+from models.registro import Registro, db
 
 
 def save_comprobante(
@@ -27,7 +28,10 @@ def save_comprobante(
     try:
         data = base64.b64decode(comprobante_b64)
     except Exception:
-        return reg, None  # Decode error: devolver registro para que el endpoint devuelva 400
+        return (
+            reg,
+            None,
+        )  # Decode error: devolver registro para que el endpoint devuelva 400
 
     # Nombre único en disco
     ext = Path(filename).suffix or ""

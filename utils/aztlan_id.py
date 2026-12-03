@@ -1,6 +1,7 @@
 """
 Genera aztlan_id único: prefijo "azt" + 3 caracteres aleatorios (6 caracteres total).
 """
+
 import random
 import string
 

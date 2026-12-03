@@ -1,7 +1,8 @@
 """
 POST /registro - Recibir formularios de registro.
 """
-from flask import Blueprint, request, jsonify
+
+from flask import Blueprint, jsonify, request
 from pydantic import ValidationError
 
 from schemas.registro import parse_registro_body
@@ -86,11 +87,13 @@ def post_registro():
 
     reg = create_registro(payload)
     return (
-        jsonify({
-            "nombreParticipante": reg.nombre_completo,
-            "mensaje": "Registro creado correctamente. Envía tu comprobante para completar.",
-            "statusCode": 200,
-            "aztlan_id": reg.aztlan_id,
-        }),
+        jsonify(
+            {
+                "nombreParticipante": reg.nombre_completo,
+                "mensaje": "Registro creado correctamente. Envía tu comprobante para completar.",
+                "statusCode": 200,
+                "aztlan_id": reg.aztlan_id,
+            }
+        ),
         201,
     )
