@@ -2,6 +2,7 @@
 Configuración de la aplicación desde variables de entorno.
 Base de datos: MySQL (configurar .env en el servidor).
 """
+
 import os
 from pathlib import Path
 from urllib.parse import quote_plus

@@ -1,12 +1,12 @@
 """
 Lógica de negocio para registros.
 """
-import config
 
-from schemas.registro import RegistroJuvenil, RegistroAdultosMasters
-from models.registro import db, Registro
-from utils.aztlan_id import generate_aztlan_id
+import config
+from models.registro import Registro, db
+from schemas.registro import RegistroAdultosMasters, RegistroJuvenil
 from services.email_service import send_email_registro_iniciado
+from utils.aztlan_id import generate_aztlan_id
 
 
 def create_registro(

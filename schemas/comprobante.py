@@ -1,6 +1,7 @@
 """
 Validación del body para POST /comprobante.
 """
+
 from pydantic import BaseModel, Field
 
 

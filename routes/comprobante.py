@@ -1,9 +1,11 @@
 """
 POST /comprobante - Recibir comprobante y asociar al registro.
 """
-from flask import Blueprint, request, jsonify
-from pydantic import ValidationError
+
 from datetime import datetime
+
+from flask import Blueprint, jsonify, request
+from pydantic import ValidationError
 
 from schemas.comprobante import ComprobanteBody
 from services.comprobante_service import save_comprobante
@@ -92,9 +94,14 @@ def post_comprobante():
         aztlan_id=reg.aztlan_id,
     )
 
-    return jsonify({
-        "success": True,
-        "message": "Comprobante recibido y pendiente de aprobación",
-        "referencia": referencia,
-        "timestamp": datetime.utcnow().isoformat() + "Z",
-    }), 200
+    return (
+        jsonify(
+            {
+                "success": True,
+                "message": "Comprobante recibido y pendiente de aprobación",
+                "referencia": referencia,
+                "timestamp": datetime.utcnow().isoformat() + "Z",
+            }
+        ),
+        200,
+    )
