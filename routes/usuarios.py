@@ -2,6 +2,8 @@
 GET /usuarios, PATCH /usuarios/:id, DELETE /usuarios/:id - Dashboard.
 """
 
+from datetime import datetime
+
 from flask import Blueprint, jsonify, request
 from pydantic import ValidationError
 
@@ -11,6 +13,10 @@ from schemas.usuarios import PatchComprobanteAprobado
 from services.email_service import send_email_pago_aprobado
 
 bp = Blueprint("usuarios", __name__, url_prefix="/usuarios")
+
+# El dashboard solo lista registros creados desde esta fecha (inclusive).
+# Evita que la DB compartida muestre datos de torneos antiguos.
+REGISTROS_DESDE = datetime(2026, 12, 1)
 
 
 @bp.route("", methods=["GET"])
@@ -63,6 +69,7 @@ def get_usuarios():
     """
     registros = (
         Registro.query.filter(Registro.torneo == config.CURRENT_TOURNAMENT)
+        .filter(Registro.created_at >= REGISTROS_DESDE)
         .order_by(Registro.created_at.desc())
         .all()
     )
